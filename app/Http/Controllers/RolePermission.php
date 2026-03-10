@@ -55,6 +55,7 @@ class RolePermission extends Controller
             return response()->json([
                 'status' => false
             ]);
+        }
             $role->delete();
             Session()->flash('success','Successfully Deleted');
             return response()->json([
@@ -63,4 +64,3 @@ class RolePermission extends Controller
         }
     }
 
-    }

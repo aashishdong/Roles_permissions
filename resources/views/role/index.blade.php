@@ -15,7 +15,8 @@
                 <thead class="bg-gray-50">
                     <tr class="border-b">
                         <th class="px-3 py-3 text-left" width="50">#</th>
-                        <th class="px-3 py-3 text-left">Name</th>
+                        <th class="px-3 py-3 text-left" width="200">Name</th>
+                        <th class="px-3 py-3 text-left">Permission</th>
                         <th class="px-3 py-3 text-left" width="180">Created</th>
                         <th class="px-3 py-3 text-center"width="200">Action</th>
                     </tr>
@@ -27,13 +28,16 @@
                         <tr class="border-b">
                             <td class="px-3 py-3 text-left">{{ $role->id }}</td>
                             <td class="px-3 py-3 text-left">{{ $role->name }}</td>
+                            <td class="px-3 py-3 text-left">{{ $role->permissions->pluck('name')->implode(',') }}</td>
                             <td class="px-3 py-3 text-left">
                                 {{ \Carbon\Carbon::parse($role->created_at)->format('d M, Y') }}</td>
                             <td class="px-3 py-3 text-center">
                                 <a href="{{ route('roles.edit', $role->id) }}"
                                     class="bg-green-500 text-sm text-white rounded-md px-5 py-3">Edit</a>
-                                <a href="javascript:void(0);" onclick="deleteRole({{ $role->id }})"
-                                    class="bg-red-500 text-sm text-white rounded-md px-5 py-3">Delete</a>
+                                @can('Delete Role')
+                                    <a href="javascript:void(0);" onclick="deleteRole({{ $role->id }})"
+                                        class="bg-red-500 text-sm text-white rounded-md px-5 py-3">Delete</a>
+                                @endcan
                             </td>
                 </tbody>
                 @endforeach

@@ -32,7 +32,10 @@
                         <td class="px-3 py-3 text-left">{{ \Carbon\Carbon::parse($permission->created_at)->format('d M, Y') }}</td>
                         <td class="px-3 py-3 text-center">
                             <a href="{{route('permissions.edit',$permission->id)}}" class="bg-green-500 text-sm text-white rounded-md px-5 py-3">Edit</a>
+                            @can('Delete Permission')
+
                             <a href="javascript:void(0);" onclick="deletPermission({{$permission->id}})" class="bg-red-500 text-sm text-white rounded-md px-5 py-3">Delete</a>
+                            @endcan
                         </td>
                     </tbody>
 
@@ -42,7 +45,7 @@
                 {{$permissions->links()}}
             </div>
         </div>
-           <x-slot name="scriptss">
+           <x-slot name="script">
                 <script type="text/javascript">
                     function deletPermission(id){
                         if(confirm("Are you sure you want to delete?")){

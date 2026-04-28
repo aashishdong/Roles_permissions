@@ -11,14 +11,14 @@ use Illuminate\Routing\Controllers\Middleware;
 
 class UserController extends Controller implements HasMiddleware
 {
-public static function middleware(): array
-{
-    return [
-        new Middleware('permission:Edit User', only: ['edit']),
-        new Middleware('permission:Delete User', only: ['delete']),
+    public static function middleware(): array
+    {
+        return [
+            new Middleware('permission:Edit User', only: ['edit']),
+            new Middleware('permission:Delete User', only: ['delete']),
 
-    ];
-}
+        ];
+    }
     public function index()
     {
         $users = User::latest()->paginate(10);
@@ -54,7 +54,7 @@ public static function middleware(): array
 
         $hasrole = $user->roles->pluck('id');
         // dd($hasrole);
-        return view('user.edit', compact('user', 'roles','hasrole'));
+        return view('user.edit', compact('user', 'roles', 'hasrole'));
     }
 
     /**
@@ -76,8 +76,7 @@ public static function middleware(): array
         $user->save();
 
         $user->syncRoles($request->role);
-            return redirect(route('users.index'))->with('success','User Updated Successfully');
-
+        return redirect(route('users.index'))->with('success', 'User Updated Successfully');
     }
 
     /**

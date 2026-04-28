@@ -40,9 +40,16 @@
                         </x-nav-link>
                     @endcan
 
-                        <x-nav-link :href="route('posts.approve')" :active="request()->routeIs('public_post')">
-                            {{ __('Posts') }}
+                    <x-nav-link :href="route('posts.approve')" :active="request()->routeIs('public_post')">
+                        {{ __('Posts') }}
+                    </x-nav-link>
+
+                    @can('Create Post')
+                        <x-nav-link :href="route('posts.create')" :active="request()->routeIs('public_post')">
+                            {{ __('Create post') }}
                         </x-nav-link>
+                    @endcan
+
                 </div>
             </div>
 
